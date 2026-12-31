@@ -52,6 +52,7 @@ import { EXAMPLES, MAX_INPUT_CHARS, type ChatLocationState } from "@/lib/chat";
 import { cn } from "@/lib/utils";
 
 // 運行情報の文章に含まれていたら平常とみなす言葉（バックエンドの service/assistant.go の normalWords と揃える）。
+// 下の OUT_OF_HOURS_PREFIXES とともに、iPhone のウィジェット（scriptable/norikae-widget.js）とも揃える。
 // 「１５分以上の遅延はありません」のように全角の数字でも配信されるので、数字を含めずに判定する
 const NORMAL_WORDS = ["遅延はありません", "平常"];
 

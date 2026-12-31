@@ -89,6 +89,7 @@ make frontend-deploy
 ```
 
 `cd infra/main && terraform output -raw cloudfront_domain_name` がアプリの URL になる。
+URL が変わったら、iPhone のウィジェットのスクリプト `scriptable/norikae-widget.js` の `BASE_URL` も直す（直したあと、使っている人は Scriptable に貼り直す）。
 
 ## 6. AWS の外の設定
 
