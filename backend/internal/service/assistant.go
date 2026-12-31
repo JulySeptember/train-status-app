@@ -32,7 +32,8 @@ const (
 	RailwayUnknown = "unknown"
 )
 
-// 運行情報の文章に含まれていたら平常とみなす言葉
+// 運行情報の文章に含まれていたら平常とみなす言葉。
+// 下の outOfHoursPrefixes とともに、frontend の Home.tsx・iPhone のウィジェット（scriptable/norikae-widget.js）とも揃える
 var normalWords = []string{"遅延はありません", "平常"}
 
 // 運行情報の文章がこれで始まっていたら、終電のあと（運行時間外）とみなす言葉。
