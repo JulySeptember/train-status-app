@@ -140,8 +140,9 @@ function messageWidget(text) {
   return w;
 }
 
-// ロック画面（長方形・円形・時計の上の1行）
-function lockWidget(rows, family) {
+// ロック画面（長方形・円形・時計の上の1行）。
+// 取得できなかったときは、前回の結果が今の状況に見えないように、その時刻を添える
+function lockWidget(rows, status, family) {
   const w = new ListWidget();
   const bad = rows.filter((r) => r.level === "bad");
   const unknown = rows.filter((r) => r.level === "none");
@@ -151,16 +152,19 @@ function lockWidget(rows, family) {
       : unknown.length > 0
         ? `情報なし ${unknown.length}路線`
         : "すべて平常";
+  const at = status.stale ? `${timeText(status.at)}時点 ` : "";
 
   if (family === "accessoryCircular") {
     w.addAccessoryWidgetBackground = true;
-    const mark = bad.length > 0 ? `${bad.length}` : unknown.length > 0 ? "−" : "✓";
+    const mark = bad.length > 0 ? `${bad.length}` : unknown.length > 0 || status.stale ? "−" : "✓";
     addText(w, mark, Font.boldSystemFont(20)).centerAlignText();
-    addText(w, bad.length > 0 ? "遅れ" : "運行", Font.systemFont(9)).centerAlignText();
+    const label = status.stale ? timeText(status.at) : bad.length > 0 ? "遅れ" : "運行";
+    addText(w, label, Font.systemFont(9)).centerAlignText();
   } else if (family === "accessoryInline") {
-    addText(w, bad.length === 1 ? `${bad[0].line.name} 遅れなど` : summary, Font.systemFont(12));
+    const text = bad.length === 1 ? `${bad[0].line.name} 遅れなど` : summary;
+    addText(w, at + text, Font.systemFont(12));
   } else {
-    addText(w, summary, Font.boldSystemFont(13));
+    addText(w, at + summary, Font.boldSystemFont(13));
     for (const r of (bad.length > 0 ? bad : rows).slice(0, 2)) {
       addText(w, `${r.line.name} ${r.label}`, Font.systemFont(11));
     }
@@ -210,7 +214,7 @@ async function createWidget(family) {
     } else {
       const rows = buildRows(lines, status);
       w = family.startsWith("accessory")
-        ? lockWidget(rows, family)
+        ? lockWidget(rows, status, family)
         : homeWidget(rows, status, family);
     }
   }
